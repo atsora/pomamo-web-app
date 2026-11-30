@@ -70,7 +70,10 @@ SPDX-License-Identifier: Apache-2.0
 
   <!-- for reporting : script type="text/javascript" src="./scripts/pulse.exports.light.js?v="></script-->
 
-  <!-- CUSTOM allowed : un-comment one of the 2 next lines and remove the 3rd -->
+  <!-- CUSTOM allowed : un-comment one of the 2 next lines and remove the 3rd.
+       custom_page.js, custom_page_with_machines.js and custom_page.css are templates, replaced
+       on an upgrade: copy them as scripts/custom_<name>.js and styles/custom_<name>.css (any
+       name not shipped), which the installers keep on an upgrade. -->
   <!--script async type="text/javascript" src="./scripts/custom_page.js?v="></script-->
   <!--script async type="text/javascript" src="./scripts/custom_page_with_machines.js?v="></script-->
   <script async type="text/javascript" src="./es2015/{{pagename}}.js?v="></script>
