@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!--
+Copyright (C) 2026 Atsora Solutions
+
+SPDX-License-Identifier: Apache-2.0
+-->
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="500" viewBox="0 0 120 120">
+  <g fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round">
+    <!-- Gauge of the group at the top -->
+    <path d="M 32 46 A 28 28 0 0 1 88 46" />
+    <!-- Small gauges of its sub-groups / machines at the bottom -->
+    <path d="M 6 108 A 14 14 0 0 1 34 108" />
+    <path d="M 46 108 A 14 14 0 0 1 74 108" />
+    <path d="M 86 108 A 14 14 0 0 1 114 108" />
+  </g>
+  <g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Tree from the group to its sub-groups -->
+    <polyline points="60,58 60,70 20,70 20,82" />
+    <line x1="60" y1="70" x2="60" y2="82" />
+    <polyline points="60,70 100,70 100,82" />
+  </g>
+  <g fill="currentColor" stroke="currentColor" stroke-width="5" stroke-linecap="round">
+    <!-- Needle of the group -->
+    <line x1="60" y1="46" x2="76" y2="27" />
+    <circle cx="60" cy="46" r="5" />
+  </g>
+</svg>

@@ -1,0 +1,23 @@
+<!--
+Copyright (C) 2026 Atsora Solutions
+
+SPDX-License-Identifier: Apache-2.0
+-->
+
+<div class="tile" id='boxtoclone'>
+    <div class="tile-title">
+      <div class="machinedisplay-position">
+        <x-machinedisplay></x-machinedisplay>
+      </div>
+      <div class="btn-title-div">
+        <x-zoominpagebutton></x-zoominpagebutton>
+      </div>
+    </div>
+    <div class="tile-content">
+      <div class="oee-gauges">
+        <x-oeegauge oee-type="oee" period-context="oeeooeteepgroups"></x-oeegauge>
+        <x-oeegauge oee-type="ooe" period-context="oeeooeteepgroups"></x-oeegauge>
+        <x-oeegauge oee-type="teep" period-context="oeeooeteepgroups"></x-oeegauge>
+      </div>
+    </div>
+</div>

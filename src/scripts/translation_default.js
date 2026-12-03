@@ -193,6 +193,9 @@ ATSORA_LOCALE_CATALOG.default.pages = {
   oeeooeteep: {
     title: 'OEE / OOE / TEEP'
   },
+  oeeooeteepgroups: {
+    title: 'OEE / OOE / TEEP per group'
+  },
   machinedashboard: {
     title: 'Dashboard'
   },
@@ -478,6 +481,9 @@ ATSORA_LOCALE_CATALOG.fr.pages = {
   },
   oeeooeteep: {
     title: 'TRS / TRG / TRE'
+  },
+  oeeooeteepgroups: {
+    title: 'TRS / TRG / TRE par groupe'
   },
   machinedashboard: {
     title: 'Tableau de bord'
@@ -770,6 +776,9 @@ ATSORA_LOCALE_CATALOG.de.pages = {
   oeeooeteep: {
     title: 'OEE / OOE / TEEP'
   },
+  oeeooeteepgroups: {
+    title: 'OEE / OOE / TEEP pro Gruppe'
+  },
   machinedashboard: {
     title: 'Dashboard'
   },
@@ -1057,6 +1066,9 @@ ATSORA_LOCALE_CATALOG.ja.pages = {
   },
   oeeooeteep: {
     title: 'OEE / OOE / TEEP'
+  },
+  oeeooeteepgroups: {
+    title: 'グループ別 OEE / OOE / TEEP'
   },
   machinedashboard: {
     title: 'ダッシュボード'

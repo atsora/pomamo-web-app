@@ -1,0 +1,251 @@
+/*
+ * Copyright (C) 2026 Atsora Solutions
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+// Global
+@import "x-signalbanner/x-signalbanner.less";
+@import "style.less";
+@import "pulse.exports.light.less";
+
+@import "x-machineselection/x-machineselection.less";
+
+// Local
+@import "x-periodmanager/x-periodmanager.less";
+@import "x-periodtoolbar/x-periodtoolbar.less";
+@import "x-ancestors/x-ancestors.less";
+@import "x-groupsingroup/x-groupsingroup.less";
+@import "x-machinedisplay/x-machinedisplay.less";
+@import "x-zoominpagebutton/x-zoominpagebutton.less";
+@import "x-oeegauge/x-oeegauge.less";
+
+
+// === NORMAL MODE (default, em) ===
+
+.pulse-mainarea-inner {
+  box-sizing: border-box;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+
+  // Ancestors of the displayed groups (as in managementinformationterminal)
+  .sub-title {
+    margin-bottom: 0.75em;
+    display: flex;
+    flex-direction: row;
+
+    >x-ancestors {
+      width: max-content;
+      font-size: 1.5em;
+
+      .ancestors-content {
+        display: inline-flex;
+        margin-left: 0.25em;
+        background-color: @color_background;
+        border-radius: @border_radius_small;
+        border: 1px solid @color_window_border;
+        padding: 0.375em 0.75em;
+
+        a:hover {
+          color: @color_text;
+        }
+
+        svg:hover {
+          fill: @color_text;
+        }
+      }
+    }
+  }
+}
+
+x-periodtoolbar {
+  margin-bottom: 0.5em;
+  display: flex;
+  height: auto;
+  justify-content: center;
+  align-items: center;
+
+  .periodtoolbar {
+    display: flex;
+    height: auto;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid @color_window_border;
+    width: fit-content;
+  }
+}
+
+x-groupsingroup {
+  // Base font size of the tiles, from the screen height (readable on a 4K screen too);
+  // every size of the tiles is in em of it
+  font-size: ~"clamp(0.6rem, 1.2vh + 0.35rem, 3rem)";
+  box-sizing: border-box;
+  flex-grow: 9999;
+  min-height: 0; // the list scrolls by itself
+
+  .groupsingroup-main {
+    grid-auto-rows: max-content;
+    align-content: start;
+
+    // A single group fills the page: larger gauges and texts
+    &[data-count="1"] .tile {
+      font-size: 1.6em;
+    }
+  }
+
+  .groupsingroup-subgroup {
+    padding-top: 0 !important;
+  }
+}
+
+.tile {
+  border-radius: @border_radius;
+  border: 1px solid @color_window_border;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  height: 100%;
+}
+
+.tile-title {
+  box-sizing: border-box;
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  position: relative;
+  padding: 0.25em 0.625em;
+  background-color: @color_background_alternate;
+  color: @box_header_text_color;
+  white-space: nowrap;
+
+  // Name of the group or machine, approximately centered; the zoom button stays on the right
+  .machinedisplay-position {
+    margin: 0 auto;
+    position: relative;
+    min-width: 0;
+    font-size: 1.4em;
+
+    x-machinedisplay {
+      text-align: center;
+
+      .machinedisplay-data {
+        font-weight: bold;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+    }
+  }
+
+  .btn-title-div {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+.tile-content {
+  background-color: @color_background;
+  color: @box_text_color;
+  box-sizing: border-box;
+  padding: 0.6em;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  min-height: 0;
+  overflow: hidden;
+
+  // Gauges: OEE, OOE and TEEP side by side (a hidden gauge leaves its room to the others)
+  .oee-gauges {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: stretch;
+    gap: 1.5em; // room between two gauges, whose arcs reach their sides
+    height: 12em;
+    min-width: 0;
+    min-height: 0;
+
+    x-oeegauge {
+      flex: 1 1 0;
+      min-width: 0;
+      min-height: 0;
+    }
+  }
+
+  // Label of the gauges (their value is part of the SVG and scales with it)
+  .oeegauge-label {
+    font-size: 1.2em !important;
+    font-weight: bold;
+  }
+}
+
+// A machine has no sub-group: no zoom button
+.subgroup-single-machine x-zoominpagebutton {
+  display: none;
+}
+
+
+// === LIVE MODE (.appcontext-live): the tiles fill the page, sizes in cqh / cqw ===
+
+.appcontext-live {
+  x-groupsingroup {
+    overflow: hidden;
+
+    .groupsingroup-main {
+      grid-auto-rows: 1fr;
+      align-content: stretch;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .groupsingroup-subgroup {
+      height: 100%;
+    }
+  }
+
+  .tile {
+    container-type: size; // cqh / cqw of the descendants relative to the tile
+    height: 100%;
+  }
+
+  .tile-title {
+    padding: 1cqh 1.5cqw;
+    max-height: 25%;
+
+    .machinedisplay-position {
+      font-size: 8cqh;
+    }
+
+    .zoom-in-page {
+      height: 5cqh !important;
+      width: 5cqh !important;
+      padding: 1cqh !important;
+      margin: 0.5cqh !important;
+
+      svg {
+        display: block;
+      }
+    }
+  }
+
+  .tile-content {
+    padding: 2.5cqmin;
+
+    .oee-gauges {
+      flex: 1 1 0;
+      height: auto;
+      gap: 3cqw;
+    }
+
+    .oeegauge-label {
+      font-size: 6cqh !important;
+    }
+  }
+}
+
+.legend-content {
+  display: none !important;
+}
