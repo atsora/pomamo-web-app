@@ -188,14 +188,14 @@ x-groupsingroup {
 }
 
 
-// === LIVE MODE (.appcontext-live): the tiles fill the page, sizes in cqh / cqw ===
+// === LIVE MODE (.appcontext-live): the tiles fill the page, sizes in cqmin of the tile ===
 
 .appcontext-live {
   x-groupsingroup {
     overflow: hidden;
 
     .groupsingroup-main {
-      grid-auto-rows: 1fr;
+      grid-auto-rows: 1fr; // the rows share the height of the page
       align-content: stretch;
       height: 100%;
       overflow: hidden;
@@ -203,27 +203,29 @@ x-groupsingroup {
 
     .groupsingroup-subgroup {
       height: 100%;
+      max-height: none !important; // x-groupsingroup caps a tile at 60vh in live mode from 3 tiles
     }
   }
 
   .tile {
-    container-type: size; // cqh / cqw of the descendants relative to the tile
+    container-type: size; // cqh / cqw / cqmin of the descendants relative to the tile
     height: 100%;
   }
 
+  // Sizes in cqmin: a tall and narrow tile does not get a huge title
   .tile-title {
-    padding: 1cqh 1.5cqw;
+    padding: 1cqmin 1.5cqmin;
     max-height: 25%;
 
     .machinedisplay-position {
-      font-size: 8cqh;
+      font-size: 8cqmin;
     }
 
     .zoom-in-page {
-      height: 5cqh !important;
-      width: 5cqh !important;
-      padding: 1cqh !important;
-      margin: 0.5cqh !important;
+      height: 5cqmin !important;
+      width: 5cqmin !important;
+      padding: 1cqmin !important;
+      margin: 0.5cqmin !important;
 
       svg {
         display: block;
@@ -237,12 +239,21 @@ x-groupsingroup {
     .oee-gauges {
       flex: 1 1 0;
       height: auto;
-      gap: 3cqw;
+      gap: 3cqmin;
     }
 
     .oeegauge-label {
-      font-size: 6cqh !important;
+      font-size: 6cqmin !important;
     }
+  }
+}
+
+// Tile higher than wide (live mode): the gauges one below the other, so that they
+// are not limited to a third of its width. Not nested: Less 3 drops the parent
+// selector of a nested @container
+@container (orientation: portrait) {
+  .appcontext-live .tile-content .oee-gauges {
+    flex-direction: column;
   }
 }
 
