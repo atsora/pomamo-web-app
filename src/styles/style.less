@@ -99,15 +99,15 @@ svg {
 
 /* Efficiency Colors */
 .bad-efficiency {
-  color: @bad_efficiency_base !important;
+  color: @color_text_red !important;
 }
 
 .mid-efficiency {
-  color: @mid_efficiency_base !important;
+  color: @color_text_orange !important;
 }
 
 .good-efficiency {
-  color: @good_efficiency_base !important;
+  color: @color_text_green !important;
 }
 
 // INPUTS
@@ -1096,7 +1096,7 @@ pulse-shell {
       }
 
       &:hover {
-        border-color: @color_window_border_light;
+        border-color: @color_window_border_hover;
       }
 
       &:disabled {
@@ -1146,7 +1146,7 @@ pulse-shell {
       }
 
       &:hover {
-        border-color: @color_window_border_light;
+        border-color: @color_window_border_hover;
       }
 
       &:disabled {
@@ -1393,7 +1393,7 @@ x-motiontime {
 
 .xmessage-warning {
   background: none;
-  color: @color_red;
+  color: @color_text_red;
   background-color: @color_white;
   border-color: @color_white_darken10;
   margin: 0;
