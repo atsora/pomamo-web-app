@@ -81,8 +81,9 @@
     x-machinetab {
       position: relative;
 
+      // Not selected: half transparent on the page; selected: the color of the tile it opens on
       .machinetab-machine-cell {
-        background-color: @box_color;
+        background-color: color-mix(in srgb, @box_color 50%, transparent);
         color: @box_text_color;
 
         .machinetab-machine,
@@ -91,7 +92,7 @@
         }
 
         &.active {
-          background-color: @color_background_alternate;
+          background-color: @color_background; // same as .tile
 
           .machinetab-machine,
           .machinetab-icons {
